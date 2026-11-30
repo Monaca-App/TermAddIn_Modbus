@@ -15,7 +15,7 @@
 
 ## 📖 概要
 
-**TermAddIn_Modbus** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **Modbus (RTU / ASCII / TCP) プロトコル通信専用エクステンション（機能ドメイン単一 DLL）** です。
+**TermAddIn_Modbus** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **Modbus (RTU / ASCII / TCP) プロトコル通信専用エクステンション（機能ドメイン単一 DLL・Modbus TCP は IPv4 / IPv6 デュアルスタック標準対応）** です。
 
 産業用オートメーション（FA）現場で広く普及している各種温調器、デジタル指示調節計、インバータ、電力計、PLC（プログラマブルロジックコントローラ）、および各種 Modbus スレーブ対応センサ機器とのデータ通信・レジスタ監視・パラメータ一括書込を Excel ワークシート上から完全自動化します。
 
@@ -52,7 +52,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Modbus_Open`** | `Modbus_Open` | 設定された伝送モード（UART/TCP）に基づき Modbus マスター回線をオープン | [詳細説明](./Manual/Modbus/Modbus_Open.Md) |
+| **`Modbus_Open`** | `Modbus_Open, "[Mode]", "[PortOrIp]", "[BaudOrPort]", "[SlaveId]", "[Channel]"` | 設定された伝送モード（UART/TCP）に基づき Modbus マスター回線をオープン（0〜5 引数） | [詳細説明](./Manual/Modbus/Modbus_Open.Md) |
 | **`Modbus_Close`** | `Modbus_Close` | オープン中の Modbus セッションを安全に切断・リソース解放 | [詳細説明](./Manual/Modbus/Modbus_Close.Md) |
 | **`Modbus_Mode`** | `Modbus_Mode, "<ProtocolMode>", "[CommProperty]", "[Handshake]"` | 伝送モード（`RTU`/`ASCII`/`TCP`）およびシリアル通信条件・フロー制御の動的変更 | [詳細説明](./Manual/Modbus/Modbus_Mode.Md) |
 | **`Modbus_Read`** | `Modbus_Read, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Points>", "<Target>"` | スレーブ機器からレジスタ/ビットデータを読み出し変数・配列へ格納（FC01〜04） | [詳細説明](./Manual/Modbus/Modbus_Read.Md) |
@@ -68,7 +68,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須アドイン** | [TermAddIn](https://github.com/Monaca-App/TermAddIn) (Excel VSTO アドイン) |
 | **ランタイム** | .NET Framework 4.8 / Visual Studio 2010 Tools for Office Runtime |
-| **インターフェース** | RS-485, RS-422, RS-232C, USB 仮想 COM ポート, [c2c](https://github.com/Monaca-App/c2c) 仮想ヌルモデムポート, Ethernet (10BASE-T/100BASE-TX/1000BASE-T) |
+| **インターフェース** | RS-485, RS-422, RS-232C, USB 仮想 COM ポート, [c2c](https://github.com/Monaca-App/c2c) 仮想ヌルモデムポート, Ethernet (10BASE-T/100BASE-TX/1000BASE-T・IPv4 / IPv6 デュアルスタック対応：`::1`, `[::1]`, `fe80::1%12` 等) |
 | **対応プロトコル** | Modbus RTU / Modbus ASCII / Modbus TCP |
 | **対象機器** | 温調計（理化工業・オムロン・アズビル等）、インバータ、電力計、PLC（Modbus スレーブ対応機全般） |
 
@@ -120,14 +120,14 @@ Excel シート上での典型的な Modbus 通信シーケンスの構成例で
 ,SEQUENCE, 060, Exit
 ```
 
-### 同梱サンプルマクロ・AI自動生成プロンプト集（RTU / ASCII / TCP）
-Modbus の全 3 伝送モードそれぞれに対応した動作確認用マクロスクリプト（CSV）および AI 自動生成プロンプトが **`Sample/Modbus/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Modbus\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+### 同梱サンプル資材（RTU / ASCII / TCP：マクロ・Excel ブック・TermEmulator プロファイル・AI自動生成プロンプト）
+Modbus の全 3 伝送モードそれぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想スレーブプロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Modbus/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Modbus\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
-| 伝送モード | サンプルマクロ（Shift-JIS CSV） | AI 自動生成プロンプト |
-| :--- | :--- | :--- |
-| **Modbus RTU** （バイナリ＋CRC-16） | [`Sample/Modbus/Modbus_RTU.csv`](./Sample/Modbus/Modbus_RTU.csv) | [`Sample/Modbus/Modbus_RTU_prompt.md`](./Sample/Modbus/Modbus_RTU_prompt.md) |
-| **Modbus ASCII** （テキスト＋LRC） | [`Sample/Modbus/Modbus_ASCII.csv`](./Sample/Modbus/Modbus_ASCII.csv) | [`Sample/Modbus/Modbus_ASCII_prompt.md`](./Sample/Modbus/Modbus_ASCII_prompt.md) |
-| **Modbus TCP** （Ethernet MBAP・Port 502） | [`Sample/Modbus/Modbus_TCP.csv`](./Sample/Modbus/Modbus_TCP.csv) | [`Sample/Modbus/Modbus_TCP_prompt.md`](./Sample/Modbus/Modbus_TCP_prompt.md) |
+| 伝送モード | サンプルマクロ（Shift-JIS CSV） | 実行用 Excel ブック（.xlsx） | TermEmulator プロファイル（.temu.xml） | AI 自動生成プロンプト |
+| :--- | :--- | :--- | :--- | :--- |
+| **Modbus RTU** （バイナリ＋CRC-16） | [`Sample/Modbus/Modbus_RTU.csv`](./Sample/Modbus/Modbus_RTU.csv) | [`Sample/Modbus/Modbus_RTU.xlsx`](./Sample/Modbus/Modbus_RTU.xlsx) | [`Sample/Modbus/Modbus_RTU.temu.xml`](./Sample/Modbus/Modbus_RTU.temu.xml) | [`Sample/Modbus/Modbus_RTU_prompt.md`](./Sample/Modbus/Modbus_RTU_prompt.md) |
+| **Modbus ASCII** （テキスト＋LRC） | [`Sample/Modbus/Modbus_ASCII.csv`](./Sample/Modbus/Modbus_ASCII.csv) | [`Sample/Modbus/Modbus_ASCII.xlsx`](./Sample/Modbus/Modbus_ASCII.xlsx) | [`Sample/Modbus/Modbus_ASCII.temu.xml`](./Sample/Modbus/Modbus_ASCII.temu.xml) | [`Sample/Modbus/Modbus_ASCII_prompt.md`](./Sample/Modbus/Modbus_ASCII_prompt.md) |
+| **Modbus TCP** （Ethernet MBAP・Port 502） | [`Sample/Modbus/Modbus_TCP.csv`](./Sample/Modbus/Modbus_TCP.csv) | [`Sample/Modbus/Modbus_TCP.xlsx`](./Sample/Modbus/Modbus_TCP.xlsx) | [`Sample/Modbus/Modbus_TCP.temu.xml`](./Sample/Modbus/Modbus_TCP.temu.xml) | [`Sample/Modbus/Modbus_TCP_prompt.md`](./Sample/Modbus/Modbus_TCP_prompt.md) |
 
 ---
 
@@ -145,7 +145,7 @@ Modbus の全 3 伝送モードそれぞれに対応した動作確認用マク�
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,500** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=modbus) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_Modbus.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_Modbus.License`（設定ファイル `Setting.xml` と同階層）
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_Modbus.License`（デスクトップ上の `Monaca` フォルダ内の `License` フォルダへ配置。フォルダが無い場合は新規作成してください。従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識されます）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---
