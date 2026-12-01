@@ -46,6 +46,17 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 ---
 
+## 🖥️ GUI 画面の構成と操作方法
+
+TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「Modbus RTU / Modbus TCP」タブ** が表示されます。
+
+![TermAddIn_Modbus 通信設定画面](./Manual/Modbus/images/term_properties_modbus.svg)
+
+* **Modbus RTU / Modbus TCP 2 タブ構成**: シリアル接続（COM ポート・ボーレート・フレーム形式）と Ethernet 接続（IP アドレス・ポート `502`・Unit ID）を用途別タブで管理します。
+* **最大 32 チャネル管理**: スレーブ ID・タイムアウト・リトライ回数・バイトオーダー等の通信条件をチャネル単位で設定し、`[OK]` で保存します。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Modbus アドイン取扱説明書](./Manual/Modbus/Modbus取扱説明書.Md)** を参照してください。
+
+---
 ## 🔌 提供コマンド一覧（全 5 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
