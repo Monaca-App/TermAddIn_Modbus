@@ -50,11 +50,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「Modbus RTU / Modbus TCP」タブ** が表示されます。
 
-![TermAddIn_Modbus 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/Modbus/images/term_properties_modbus.svg)
+![TermAddIn_Modbus 通信設定画面](./Manual/Modbus/images/term_properties_modbus.svg)
 
 * **Modbus RTU / Modbus TCP 2 タブ構成**: シリアル接続（COM ポート・ボーレート・フレーム形式）と Ethernet 接続（IP アドレス・ポート `502`・Unit ID）を用途別タブで管理します。
 * **最大 32 チャネル管理**: スレーブ ID・タイムアウト・リトライ回数・バイトオーダー等の通信条件をチャネル単位で設定し、`[OK]` で保存します。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Modbus アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Modbus アドイン取扱説明書](./Manual/Modbus/Modbus取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（全 5 コマンド）
@@ -63,11 +63,11 @@ TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Modbus_Open`** | `Modbus_Open, "[Mode]", "[PortOrIp]", "[BaudOrPort]", "[SlaveId]", "[Channel]"` | 設定された伝送モード（UART/TCP）に基づき Modbus マスター回線をオープン（0〜5 引数） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus_Open.Md) |
-| **`Modbus_Close`** | `Modbus_Close` | オープン中の Modbus セッションを安全に切断・リソース解放 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus_Close.Md) |
-| **`Modbus_Mode`** | `Modbus_Mode, "<ProtocolMode>", "[CommProperty]", "[Handshake]"` | 伝送モード（`RTU`/`ASCII`/`TCP`）およびシリアル通信条件・フロー制御の動的変更 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus_Mode.Md) |
-| **`Modbus_Read`** | `Modbus_Read, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Points>", "<Target>"` | スレーブ機器からレジスタ/ビットデータを読み出し変数・配列へ格納（FC01〜04） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus_Read.Md) |
-| **`Modbus_Write`** | `Modbus_Write, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Values>"` | スレーブ機器へ単一/複数レジスタまたはビットデータを書き込み（FC05/06/15/16） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus_Write.Md) |
+| **`Modbus_Open`** | `Modbus_Open, "[Mode]", "[PortOrIp]", "[BaudOrPort]", "[SlaveId]", "[Channel]"` | 設定された伝送モード（UART/TCP）に基づき Modbus マスター回線をオープン（0〜5 引数） | [詳細説明](./Manual/Modbus/Modbus_Open.Md) |
+| **`Modbus_Close`** | `Modbus_Close` | オープン中の Modbus セッションを安全に切断・リソース解放 | [詳細説明](./Manual/Modbus/Modbus_Close.Md) |
+| **`Modbus_Mode`** | `Modbus_Mode, "<ProtocolMode>", "[CommProperty]", "[Handshake]"` | 伝送モード（`RTU`/`ASCII`/`TCP`）およびシリアル通信条件・フロー制御の動的変更 | [詳細説明](./Manual/Modbus/Modbus_Mode.Md) |
+| **`Modbus_Read`** | `Modbus_Read, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Points>", "<Target>"` | スレーブ機器からレジスタ/ビットデータを読み出し変数・配列へ格納（FC01〜04） | [詳細説明](./Manual/Modbus/Modbus_Read.Md) |
+| **`Modbus_Write`** | `Modbus_Write, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Values>"` | スレーブ機器へ単一/複数レジスタまたはビットデータを書き込み（FC05/06/15/16） | [詳細説明](./Manual/Modbus/Modbus_Write.Md) |
 
 ---
 
