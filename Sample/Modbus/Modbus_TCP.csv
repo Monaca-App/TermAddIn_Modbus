@@ -25,15 +25,23 @@ COMMAND, "MB_TCP_REG_READ", "RESULT_DATA"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC03", "FC04"
 ,PARAM, START_ADDR, Text, "開始アドレス", "0x0000"
 ,PARAM, POINTS, Text, "読出ワード数", "2"
+,PARAM, COUNT, List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
 ,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "読出レジスタ値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
-,SEQUENCE, 10, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
+,SEQUENCE, 6, Param_Set, "MB_TCP_REG_READ", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
 ,SEQUENCE, 12, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
 ,SEQUENCE, 14, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
-,SEQUENCE, 16, Jump, #FINISH#
+,SEQUENCE, 16, Jump, #CHECK_COUNT#
 ,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MB_TCP_REG_READ", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #LOOP_START#
 ,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 20, Exit
 
@@ -45,15 +53,23 @@ COMMAND, "MB_TCP_BIT_READ", "RESULT_DATA"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC01", "FC02"
 ,PARAM, START_ADDR, Text, "開始アドレス", "0x0000"
 ,PARAM, POINTS, Text, "読出ビット数", "8"
+,PARAM, COUNT, List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
 ,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "読出ビット値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
-,SEQUENCE, 10, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
+,SEQUENCE, 6, Param_Set, "MB_TCP_BIT_READ", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
 ,SEQUENCE, 12, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
 ,SEQUENCE, 14, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
-,SEQUENCE, 16, Jump, #FINISH#
+,SEQUENCE, 16, Jump, #CHECK_COUNT#
 ,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MB_TCP_BIT_READ", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #LOOP_START#
 ,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 20, Exit
 
