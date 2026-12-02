@@ -12,10 +12,10 @@
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（`Modbus` 専用コマンドセット）**
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Mode.Md`（伝送モード `TCP` 設定）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/Modbus/Modbus_Close.Md`（TCP ソケット回線接続・切断）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Mode.Md`（伝送モード `TCP` 設定）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Close.Md`（TCP ソケット回線接続・切断）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）
    * `Manual/Apr/Core/Param/Exit.Md`（シーケンス終了制御）
 3. **対象通信仕様（実機エンジン `TermAnalysis.Modbus` ランタイム引数規約）**
    * 制御対象: Modbus TCP サーバー（スレーブ）機器、Ethernet リモート I/O、Modbus TCP/RTU ゲートウェイ、PLC 等
@@ -133,9 +133,9 @@
 
 ## ✅ 5. 出力前セルフチェックリスト
 
-- [ ] `Modbus` 専用コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）と `Exit` のみを使用し、他ドメインのコマンドが一切混在していないか？
+- [ ] `Modbus` 専用コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）と共通基盤コマンド（`Time_Stamp`, `Set_Data`, `Judge`, `Jump`, `Exit`）のみを使用し、他通信ドメインのコマンドが混在していないか？
 - [ ] 取り得る文字列が決まっている項目（`FUNC_CODE`）がすべて `List` 型で定義されているか？
-- [ ] `Modbus_Read` 第5引数の格納先パラメータキーが `"RESULT_DATA"`（`$` なし）になっているか？
+- [ ] `Modbus_Read` 第5引数の格納先パラメータキーが一時 `Work` 変数 `"RAW_VAL"`（`$` なし）になっており、`TIMESTAMP_EN` 分岐＋標準 `Set_Data`（`[ %s %s ] R:%s` / `R:%s`）＋終了時 `Time_Stamp, false` で `"RESULT_DATA"` へ出力しているか？
 - [ ] すべての `TITLE`, `COMMAND` 行が行頭から、`PARAM`, `SEQUENCE` 行が行頭カンマ（`,`）から始まっているか？
 - [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
 - [ ] 【命名規則】コマンド重複エラー防止のため、すべての `COMMAND` 名が `<プロトコル/機器略称>_<操作名>` 形式で一意に命名されているか（汎用単体名 `INIT` / `CLOSE` / `PORT_OPEN` 等を使用していないか）
@@ -155,4 +155,3 @@
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
 * **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
-- [ ] **【タイムスタンプ標準対応】**: MB_TCP_REG_READ / MB_TCP_BIT_READ にて `TIMESTAMP_EN`（`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`）および一時 `Work` 変数 `RAW_VAL` を定義し、`Time_Stamp, $TIMESTAMP_EN$` ➔ `Modbus_Read` ➔ `Judge` 分岐＋標準 `Set_Data`（`[ %s %s ] R:%s` / `R:%s`）➔ `Time_Stamp, false` で出力すること。

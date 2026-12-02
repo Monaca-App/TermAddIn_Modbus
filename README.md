@@ -57,6 +57,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MODBUS** を選択�
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Modbus アドイン取扱説明書](./Manual/Modbus/Modbus取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（全 5 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
@@ -106,7 +107,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MODBUS** を選択�
 1. **Microsoft Excel** および **Term** をすべて終了します。
 2. ダウンロードした **`TermAddIn_Modbus_Setup.zip`** を展開し、 **`TermAnalysis.Modbus/`** フォルダ内の **`setup.exe`** （または **`TermAnalysis.Modbus.Setup.msi`** ）を実行します。
    * ※ 管理者権限（UAC 承認）が必要です。
-   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Modbus\` へ導入されます。
+   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\PLC\Modbus\` へ導入されます。
 3. インストール完了後、Excel（または `Term.exe`）を起動し、メイン画面の **`[通信モード]`** メニューから **`MODBUS`** が選択できることを確認します。
 
 ### アンインストール手順
@@ -132,7 +133,7 @@ Excel シート上での典型的な Modbus 通信シーケンスの構成例で
 ```
 
 ### 同梱サンプル資材（RTU / ASCII / TCP：マクロ・Excel ブック・TermEmulator プロファイル・AI自動生成プロンプト）
-Modbus の全 3 伝送モードそれぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想スレーブプロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Modbus/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Modbus\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+Modbus の全 3 伝送モードそれぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想スレーブプロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Modbus/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\PLC\Modbus\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 | 伝送モード | サンプルマクロ（Shift-JIS CSV） | 実行用 Excel ブック（.xlsx） | TermEmulator プロファイル（.temu.xml） | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |

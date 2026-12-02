@@ -12,10 +12,10 @@
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（`Modbus` 専用コマンドセット）**
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Mode.Md`（伝送モード `RTU`・UART 通信条件・フロー制御設定）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/Modbus/Modbus_Close.Md`（Modbus 回線接続・切断）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
-   * `Manual/Apr/TermAddIn/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Mode.Md`（伝送モード `RTU`・UART 通信条件・フロー制御設定）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Close.Md`（Modbus 回線接続・切断）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）
    * `Manual/Apr/Core/Param/Exit.Md`（シーケンス終了制御）
 3. **対象通信仕様（実機エンジン `TermAnalysis.Modbus` ランタイム引数規約）**
    * 制御対象: Modbus RTU スレーブ対応機器全般（温調計、インバータ、電力計、センサ、PLC 等）
@@ -23,7 +23,7 @@
      * `Modbus_Mode, "RTU", "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$"`（Modbus RTU 規格上、データ長は `8` bit 必須。CRC-16 は内部エンジンが自動算出・検証）
      * `Modbus_Open, "RTU", "$CHANNEL$"`（指定チャネル `CH1`〜`CH32` に割り付けられた物理 COM ポートまたは `c2c` 仮想 COM ポートを Modbus 排他セッションでオープン）
    * アクセス規約:
-     * `Modbus_Read, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RESULT_DATA"`（第5引数の格納先パラメータキーは `$` を付けずに `"RESULT_DATA"` と指定）
+     * `Modbus_Read, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"`（第5引数の格納先パラメータキーは `$` を付けずに一時 `Work` 変数 `"RAW_VAL"` を指定し、後続の `Set_Data` でタイムスタンプ書式整形して `"RESULT_DATA"` へ出力）
      * `Modbus_Write, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$WRITE_VALS$"`（複数点書き込み時はカンマ区切り文字列 `"100,200"` 等を指定可能）
 
 ---
@@ -40,11 +40,11 @@
    * **コマンドセット排他原則**: `TermAnalysis.Modbus` 用マクロスクリプトでは **`Modbus` コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）および `Core` 共通基盤コマンドのみ** を使用してください。`Com_Mode` / `Com_Open` / `Com_Close` など他ドメインのコマンドを混在させることは厳禁です。
    * **機能別パラメータ分離と `List` 化**: 通信条件やファンクションコードなど取り得る文字列が決まっている項目は必ず **`List` 型** で定義し、UI および Excel ドロップダウンから選択できるようにしてください（Excel 入力規則のカンマ区切り仕様に合わせ、UART 条件も要素ごとに分離します）。
      * **チャネル (`CHANNEL`)**: `List`, 初期値 `""`, 追加選択肢 `"CH1"`, `"CH2"`, `"CH3"`, `"CH4"`（チャネルに割り付けられた COM ポートを選択）
-     * **ボーレート (`BAUD`)**: `List`, 初期値 `"19200"`, 追加選択肢 `"9600"`, `"38400"`, `"57600"`, `"115200"`
-     * **パリティ (`PARITY`)**: `List`, 初期値 `"E"`, 追加選択肢 `"O"`, `"N"`
-     * **データ長 (`DATA_BITS`)**: `List`, 初期値 `"8"`（RTU バイナリ通信は 8bit 必須）
-     * **ストップビット (`STOP_BITS`)**: `List`, 初期値 `"1"`, 追加選択肢 `"2"`
-     * **フロー制御 (`FLOW_CTRL`)**: `List`, 初期値 `"NONE"`, 追加選択肢 `"RTSCTS"`, `"XONXOFF"`
+     * **ボーレート (`BAUD`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"9600"`, `"19200"`, `"38400"`, `"57600"`, `"115200"`
+     * **パリティ (`PARITY`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"N"`, `"E"`, `"O"`
+     * **データ長 (`DATA_BITS`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"8"`, `"7"`（RTU バイナリ通信は通常 `"8"`）
+     * **ストップビット (`STOP_BITS`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"1"`, `"2"`
+     * **フロー制御 (`FLOW_CTRL`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"NONE"`, `"RTSCTS"`, `"XONXOFF"`
      * **読出ファンクション (`FUNC_CODE`)**: レジスタ読出は `List`（`"FC03"`, `"FC04"`）、ビット読出は `List`（`"FC01"`, `"FC02"`）
      * **書込ファンクション (`FUNC_CODE`)**: レジスタ書込は `List`（`"FC06"`, `"FC16"`）、コイル書込は `List`（`"FC05"`, `"FC15"`）
      * ※書込データ（`WRITE_VALS`, `WRITE_BITS`）は複数点一括書込時のカンマ区切り値（例: `"100,200"`, `"1,0,1,1"`）も自由入力できるよう `Text` 型とします。
@@ -142,9 +142,9 @@
 
 ## ✅ 5. 出力前セルフチェックリスト
 
-- [ ] `Modbus` 専用コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）と `Exit` のみを使用し、他ドメインのコマンドが一切混在していないか？
+- [ ] `Modbus` 専用コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）と共通基盤コマンド（`Time_Stamp`, `Set_Data`, `Judge`, `Jump`, `Exit`）のみを使用し、他通信ドメインのコマンドが混在していないか？
 - [ ] 取り得る文字列が決まっている項目（`BAUD`, `PARITY`, `DATA_BITS`, `STOP_BITS`, `FLOW_CTRL`, `FUNC_CODE`）がすべて `List` 型で定義されているか？
-- [ ] `Modbus_Read` 第5引数の格納先パラメータキーが `"RESULT_DATA"`（`$` なし）になっているか？
+- [ ] `Modbus_Read` 第5引数の格納先パラメータキーが一時 `Work` 変数 `"RAW_VAL"`（`$` なし）になっており、`TIMESTAMP_EN` 分岐＋標準 `Set_Data`（`[ %s %s ] R:%s` / `R:%s`）＋終了時 `Time_Stamp, false` で `"RESULT_DATA"` へ出力しているか？
 - [ ] すべての `TITLE`, `COMMAND` 行が行頭から、`PARAM`, `SEQUENCE` 行が行頭カンマ（`,`）から始まっているか？
 - [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
 - [ ] 【命名規則】コマンド重複エラー防止のため、すべての `COMMAND` 名が `<プロトコル/機器略称>_<操作名>` 形式で一意に命名されているか（汎用単体名 `INIT` / `CLOSE` / `PORT_OPEN` 等を使用していないか）
@@ -164,4 +164,3 @@
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
 * **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
-- [ ] **【タイムスタンプ標準対応】**: MB_RTU_REG_READ / MB_RTU_BIT_READ にて `TIMESTAMP_EN`（`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`）および一時 `Work` 変数 `RAW_VAL` を定義し、`Time_Stamp, $TIMESTAMP_EN$` ➔ `Modbus_Read` ➔ `Judge` 分岐＋標準 `Set_Data`（`[ %s %s ] R:%s` / `R:%s`）➔ `Time_Stamp, false` で出力すること。
