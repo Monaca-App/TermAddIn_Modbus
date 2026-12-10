@@ -15,6 +15,7 @@ COMMAND, "MB_ASCII_PORT_OPEN"
 ,PARAM, DATA_BITS, List, "データ長", "", "8", "7"
 ,PARAM, STOP_BITS, List, "ストップビット", "", "1", "2"
 ,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
+
 ,SEQUENCE, 10, Modbus_Mode, "ASCII", "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$"
 ,SEQUENCE, 20, Modbus_Open, "ASCII", "$CHANNEL$"
 ,SEQUENCE, 30, Exit
@@ -33,6 +34,7 @@ COMMAND, "MB_ASCII_REG_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出レジスタ値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MB_ASCII_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Modbus_Read, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
@@ -61,6 +63,7 @@ COMMAND, "MB_ASCII_BIT_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出ビット値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MB_ASCII_BIT_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Modbus_Read, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
@@ -83,6 +86,7 @@ COMMAND, "MB_ASCII_REG_WRITE"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC06", "FC16"
 ,PARAM, START_ADDR, Text, "書込開始アドレス", "0x0010"
 ,PARAM, WRITE_VALS, Text, "書込レジスタ値", "1500"
+
 ,SEQUENCE, 10, Modbus_Write, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$WRITE_VALS$"
 ,SEQUENCE, 20, Exit
 
@@ -94,6 +98,7 @@ COMMAND, "MB_ASCII_COIL_WRITE"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC05", "FC15"
 ,PARAM, START_ADDR, Text, "書込開始アドレス", "0x0000"
 ,PARAM, WRITE_BITS, Text, "書込コイル値", "1"
+
 ,SEQUENCE, 10, Modbus_Write, "$SLAVE_ID$", "$FUNC_CODE$", "$START_ADDR$", "$WRITE_BITS$"
 ,SEQUENCE, 20, Exit
 

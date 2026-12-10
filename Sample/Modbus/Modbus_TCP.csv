@@ -13,6 +13,7 @@ COMMAND, "MB_TCP_PORT_OPEN"
 ,PARAM, HOST_IP, List, "接続先IP", "", "127.0.0.1", "192.168.0.10", "192.168.1.10", "::1"
 ,PARAM, PORT_NO, List, "ポート番号", "", "502", "1502"
 ,PARAM, UNIT_ID, List, "ユニットID", "", "1", "2", "3", "255"
+
 ,SEQUENCE, 10, Modbus_Mode, "TCP"
 ,SEQUENCE, 20, Modbus_Open, "TCP", "$HOST_IP$", "$PORT_NO$", "$UNIT_ID$", "$CHANNEL$"
 ,SEQUENCE, 30, Exit
@@ -31,6 +32,7 @@ COMMAND, "MB_TCP_REG_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出レジスタ値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MB_TCP_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
@@ -59,6 +61,7 @@ COMMAND, "MB_TCP_BIT_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出ビット値", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MB_TCP_BIT_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Modbus_Read, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$POINTS$", "RAW_VAL"
@@ -81,6 +84,7 @@ COMMAND, "MB_TCP_REG_WRITE"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC06", "FC16"
 ,PARAM, START_ADDR, Text, "書込開始アドレス", "0x0010"
 ,PARAM, WRITE_VALS, Text, "書込レジスタ値", "1500"
+
 ,SEQUENCE, 10, Modbus_Write, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$WRITE_VALS$"
 ,SEQUENCE, 20, Exit
 
@@ -92,6 +96,7 @@ COMMAND, "MB_TCP_COIL_WRITE"
 ,PARAM, FUNC_CODE, List, "ファンクション", "FC05", "FC15"
 ,PARAM, START_ADDR, Text, "書込開始アドレス", "0x0000"
 ,PARAM, WRITE_BITS, Text, "書込コイル値", "1"
+
 ,SEQUENCE, 10, Modbus_Write, "$UNIT_ID$", "$FUNC_CODE$", "$START_ADDR$", "$WRITE_BITS$"
 ,SEQUENCE, 20, Exit
 
