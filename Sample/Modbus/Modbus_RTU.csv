@@ -15,7 +15,9 @@ COMMAND, "MB_RTU_PORT_OPEN"
 ,PARAM, DATA_BITS, List, "データ長", "", "8", "7"
 ,PARAM, STOP_BITS, List, "ストップビット", "", "1", "2"
 ,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
+,PARAM, COM_PORT, List, "COMポート", "COM10", "COM1", "COM2", "COM3", "COM4", "COM10"
 
+,SEQUENCE, 5, Modbus_SetChannel, "RTU", "$CHANNEL$", "$COM_PORT$", "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$"
 ,SEQUENCE, 10, Modbus_Mode, "RTU", "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$"
 ,SEQUENCE, 20, Modbus_Open, "RTU", "$CHANNEL$"
 ,SEQUENCE, 30, Exit

@@ -14,6 +14,7 @@ COMMAND, "MB_TCP_PORT_OPEN"
 ,PARAM, PORT_NO, List, "ポート番号", "", "502", "1502"
 ,PARAM, UNIT_ID, List, "ユニットID", "", "1", "2", "3", "255"
 
+,SEQUENCE, 5, Modbus_SetChannel, "TCP", "$CHANNEL$", "$HOST_IP$", "$PORT_NO$", "$UNIT_ID$"
 ,SEQUENCE, 10, Modbus_Mode, "TCP"
 ,SEQUENCE, 20, Modbus_Open, "TCP", "$HOST_IP$", "$PORT_NO$", "$UNIT_ID$", "$CHANNEL$"
 ,SEQUENCE, 30, Exit

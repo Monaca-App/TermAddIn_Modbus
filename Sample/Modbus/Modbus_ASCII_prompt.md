@@ -13,6 +13,7 @@
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（`Modbus` 専用コマンドセット）**
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Mode.Md`（伝送モード `ASCII`・UART 通信条件・フロー制御設定）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_SetChannel.Md`（登録チャネル `CH1`〜`CH32` / `ALL` の COM ポート・UART 条件・タイムアウト等の動的設定・永続保存）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Close.Md`（Modbus 回線接続・切断）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）

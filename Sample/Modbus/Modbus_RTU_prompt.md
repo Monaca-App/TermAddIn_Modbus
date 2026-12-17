@@ -13,6 +13,7 @@
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（`Modbus` 専用コマンドセット）**
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Mode.Md`（伝送モード `RTU`・UART 通信条件・フロー制御設定）
+   * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_SetChannel.Md`（登録チャネル `CH1`〜`CH32` / `ALL` の COM ポート・UART 条件・タイムアウト等の動的設定・永続保存）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Open.Md` / `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Close.Md`（Modbus 回線接続・切断）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Read.Md`（レジスタ・ビット読出：FC01 / FC02 / FC03 / FC04）
    * `Manual/Apr/TermAddIn/PLC/Modbus/Modbus_Write.Md`（レジスタ・コイル書込：FC05 / FC06 / FC15 / FC16）
@@ -37,7 +38,7 @@
    * **パス表記**: ファイル内に開発環境固有のローカル絶対パスや個人名を含めることは厳禁です。
 
 2. **専用コマンドセット自己完結原則と `List` 選択化（最重要仕様）**
-   * **コマンドセット排他原則**: `TermAnalysis.Modbus` 用マクロスクリプトでは **`Modbus` コマンドセット（`Modbus_Mode`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）および `Core` 共通基盤コマンドのみ** を使用してください。`Com_Mode` / `Com_Open` / `Com_Close` など他ドメインのコマンドを混在させることは厳禁です。
+   * **コマンドセット排他原則**: `TermAnalysis.Modbus` 用マクロスクリプトでは **`Modbus` コマンドセット（`Modbus_Mode`, `Modbus_SetChannel`, `Modbus_Open`, `Modbus_Read`, `Modbus_Write`, `Modbus_Close`）および `Core` 共通基盤コマンドのみ** を使用してください。`Com_Mode` / `Com_Open` / `Com_Close` など他ドメインのコマンドを混在させることは厳禁です。
    * **機能別パラメータ分離と `List` 化**: 通信条件やファンクションコードなど取り得る文字列が決まっている項目は必ず **`List` 型** で定義し、UI および Excel ドロップダウンから選択できるようにしてください（Excel 入力規則のカンマ区切り仕様に合わせ、UART 条件も要素ごとに分離します）。
      * **チャネル (`CHANNEL`)**: `List`, 初期値 `""`, 追加選択肢 `"CH1"`, `"CH2"`, `"CH3"`, `"CH4"`（チャネルに割り付けられた COM ポートを選択）
      * **ボーレート (`BAUD`)**: `List`, 初期値 `""`（プロパティ設定優先）, 追加選択肢 `"9600"`, `"19200"`, `"38400"`, `"57600"`, `"115200"`

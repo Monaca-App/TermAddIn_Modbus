@@ -58,7 +58,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MODBUS** を選択�
 
 ---
 
-## 🔌 提供コマンド一覧（全 5 コマンド）
+## 🔌 提供コマンド一覧（全 6 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
 
@@ -66,6 +66,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MODBUS** を選択�
 | :--- | :--- | :--- | :---: |
 | **`Modbus_Open`** | `Modbus_Open, "[Mode]", "[PortOrIp]", "[BaudOrPort]", "[SlaveId]", "[Channel]"` | 設定された伝送モード（UART/TCP）に基づき Modbus マスター回線をオープン（0〜5 引数） | [詳細説明](./Manual/Modbus/Modbus_Open.Md) |
 | **`Modbus_Close`** | `Modbus_Close` | オープン中の Modbus セッションを安全に切断・リソース解放 | [詳細説明](./Manual/Modbus/Modbus_Close.Md) |
+| **`Modbus_SetChannel`** | `Modbus_SetChannel, "<RTU/ASCII/TCP>", "<CH1〜CH32/ALL>", ...` | 登録チャネル（`CH1`〜`CH32` / `ALL`）の COM ポート・UART 条件・IP/Port・タイムアウト等を動的設定・永続保存 | [詳細説明](./Manual/Modbus/Modbus_SetChannel.Md) |
 | **`Modbus_Mode`** | `Modbus_Mode, "<ProtocolMode>", "[CommProperty]", "[Handshake]"` | 伝送モード（`RTU`/`ASCII`/`TCP`）およびシリアル通信条件・フロー制御の動的変更 | [詳細説明](./Manual/Modbus/Modbus_Mode.Md) |
 | **`Modbus_Read`** | `Modbus_Read, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Points>", "<Target>"` | スレーブ機器からレジスタ/ビットデータを読み出し変数・配列へ格納（FC01〜04） | [詳細説明](./Manual/Modbus/Modbus_Read.Md) |
 | **`Modbus_Write`** | `Modbus_Write, "<SlaveAddr>", "<FuncCode>", "<StartAddr>", "<Values>"` | スレーブ機器へ単一/複数レジスタまたはビットデータを書き込み（FC05/06/15/16） | [詳細説明](./Manual/Modbus/Modbus_Write.Md) |
